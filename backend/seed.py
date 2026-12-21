@@ -2,6 +2,7 @@
 
 All movie titles are invented. Run:  python -m backend.manage seed [--reset]
 """
+import os
 import random
 from datetime import datetime, time, timedelta, timezone
 

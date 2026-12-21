@@ -53,5 +53,10 @@ jobs:
       - name: Install dependencies
         run: pip install -r requirements.txt
 
-      - name: Run backend tests
+      - name: Run backend testsgit remote add origin https://github.com/Krrish284/MovieDay.git
+git branch -M main
+git push -u origin main
         run: python -m pytest tests --ignore=tests/e2e -v -rs
+
+
+
