@@ -1,9 +1,9 @@
-# TicketFlow update: real movies from TMDB
+# MovieDay update: real movies from TMDB
 
 ## Steps (Windows)
 1. **Get a free TMDB key.** Make an account at https://www.themoviedb.org, open Settings -> API, request a key
    (choose personal/developer use, fill the short form). Copy the "API Key" (32 characters) or the long "API Read Access Token".
-2. **Copy the files.** Extract this zip INTO your TicketFlow folder and choose "Replace" for files that already exist.
+2. **Copy the files.** Extract this zip INTO your MovieDay folder and choose "Replace" for files that already exist.
    (Your `.env` is not in this zip, so your settings are untouched.)
 3. **Edit `.env`** and add one line:
        TMDB_API_KEY=paste_your_key_here

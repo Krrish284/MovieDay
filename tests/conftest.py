@@ -1,6 +1,6 @@
 """Test fixtures. Tests run against REAL PostgreSQL and (when available) REAL Redis.
 
-    set TEST_DATABASE_URL=postgresql+psycopg://postgres:yourpassword@localhost:5432/ticketflow_test
+    set TEST_DATABASE_URL=postgresql+psycopg://postgres:yourpassword@localhost:5432/MovieDay_test
 """
 import os
 import tempfile
@@ -8,7 +8,7 @@ from datetime import timedelta
 from types import SimpleNamespace
 
 os.environ["DATABASE_URL"] = os.environ.get(
-    "TEST_DATABASE_URL", "postgresql+psycopg://postgres@localhost:5432/ticketflow_test"
+    "TEST_DATABASE_URL", "postgresql+psycopg://postgres@localhost:5432/MovieDay_test"
 )
 os.environ["REDIS_URL"] = os.environ.get("TEST_REDIS_URL", "redis://localhost:6379/15")
 os.environ["ENABLE_WORKERS"] = "0"

@@ -127,12 +127,12 @@ def seed(reset: bool = False) -> dict:
         s.flush()
 
         pw = hash_password("password123")
-        s.add(User(name="Platform Admin", email="admin@ticketflow.dev", password_hash=hash_password("admin123"), role="admin"))
-        s.add(User(name="Demo Customer", email="customer@ticketflow.dev", phone="9999900000", password_hash=pw, role="customer"))
-        s.add(User(name="Second Customer", email="customer2@ticketflow.dev", phone="9999911111", password_hash=pw, role="customer"))
+        s.add(User(name="Platform Admin", email="admin@MovieDay.dev", password_hash=hash_password("admin123"), role="admin"))
+        s.add(User(name="Demo Customer", email="customer@MovieDay.dev", phone="9999900000", password_hash=pw, role="customer"))
+        s.add(User(name="Second Customer", email="customer2@MovieDay.dev", phone="9999911111", password_hash=pw, role="customer"))
         for i, t in enumerate(theatres, start=1):
-            s.add(User(name=f"{t.name} Manager", email=f"theatre{i}@ticketflow.dev", password_hash=pw, role="theatre", theatre_id=t.id))
-            s.add(User(name=f"{t.name} Gate Staff", email=f"checker{i}@ticketflow.dev", password_hash=pw, role="checker", theatre_id=t.id))
+            s.add(User(name=f"{t.name} Manager", email=f"theatre{i}@MovieDay.dev", password_hash=pw, role="theatre", theatre_id=t.id))
+            s.add(User(name=f"{t.name} Gate Staff", email=f"checker{i}@MovieDay.dev", password_hash=pw, role="checker", theatre_id=t.id))
 
         now = datetime.now(timezone.utc)
         movies = []

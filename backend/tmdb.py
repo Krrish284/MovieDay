@@ -15,7 +15,7 @@ from datetime import datetime, timedelta, timezone
 
 from .config import settings
 
-log = logging.getLogger("ticketflow.tmdb")
+log = logging.getLogger("MovieDay.tmdb")
 
 IST = timezone(timedelta(hours=5, minutes=30))
 POSTER_BASE = "https://image.tmdb.org/t/p/w500"

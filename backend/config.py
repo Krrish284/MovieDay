@@ -30,7 +30,7 @@ def _float(name: str, default: float) -> float:
 
 class Settings:
     DATABASE_URL = os.environ.get(
-        "DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/ticketflow"
+        "DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/MovieDay"
     )
     REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
     # auto: Redis if reachable, otherwise in-process memory (single instance only)

@@ -1,4 +1,4 @@
-# TicketFlow
+# MovieDay
 
 A concurrent movie-ticket booking platform. Its central promise: **two people can never book the same seat, even if they click at the same instant.**
 
@@ -6,7 +6,7 @@ Stack: Python + FastAPI · PostgreSQL · Redis · WebSockets · vanilla JS + Thr
 
 ## Run it (Windows, no Docker)
 
-1. Install **Python 3.11+** and **PostgreSQL** (you already have it). Redis is *optional*: without it TicketFlow uses in-process locks (fine for one laptop). For real Redis on Windows use Memurai or WSL.
+1. Install **Python 3.11+** and **PostgreSQL** (you already have it). Redis is *optional*: without it MovieDay uses in-process locks (fine for one laptop). For real Redis on Windows use Memurai or WSL.
 2. In PowerShell, from this folder:
    ```powershell
    .\scripts\setup_windows.ps1      # first run creates .env: put YOUR postgres password in DATABASE_URL
@@ -18,11 +18,11 @@ macOS/Linux: `./scripts/run_unix.sh`
 ### Demo accounts
 | Role | Login | Password |
 |---|---|---|
-| Customer | customer@ticketflow.dev | password123 |
-| 2nd customer | customer2@ticketflow.dev | password123 |
-| Theatre manager | theatre1@ticketflow.dev | password123 |
-| Gate staff | checker1@ticketflow.dev | password123 |
-| Admin | admin@ticketflow.dev | admin123 |
+| Customer | customer@MovieDay.dev | password123 |
+| 2nd customer | customer2@MovieDay.dev | password123 |
+| Theatre manager | theatre1@MovieDay.dev | password123 |
+| Gate staff | checker1@MovieDay.dev | password123 |
+| Admin | admin@MovieDay.dev | admin123 |
 
 **Try this:** sign in as the customer in one browser and customer2 in a private window, open the same show, select the same seats. Hold them in one window and watch them turn orange in the other *without refreshing*. Hover any seat to see the 3D view from it.
 
@@ -44,12 +44,12 @@ macOS/Linux: `./scripts/run_unix.sh`
 Payments are safe the same way: an `Idempotency-Key` prevents double charges, every gateway event is recorded once (replays are ignored), and a payment that arrives after the hold expired is **refunded, never ticketed**. A lost gateway response is settled by the signed webhook, or failing that by reconciliation. See `docs/architecture.md`.
 
 ## Real movies from TMDB
-By default TicketFlow seeds invented demo movies. To use real titles, posters, runtimes, genres and release dates from [The Movie Database](https://www.themoviedb.org):
+By default MovieDay seeds invented demo movies. To use real titles, posters, runtimes, genres and release dates from [The Movie Database](https://www.themoviedb.org):
 1. Create a free TMDB account, then **Settings → API** and request a key (personal / developer use). Copy the *API Key* or the long *API Read Access Token*.
 2. Put it in `.env`: `TMDB_API_KEY=...` (optionally `TMDB_REGION=IN`, `TMDB_NOW_PLAYING=12`, `TMDB_UPCOMING=4`).
 3. Rebuild the demo data: `.\.venv\Scripts\python.exe -m backend.manage seed --reset` (this erases existing demo bookings and users, then recreates them).
 
-Movies come from TMDB's *now playing* (for your region) and *upcoming* lists. Films shorter than 60 min or longer than 160 min are skipped because shows are scheduled in 3.5 hour slots. Showtimes, prices and reviews are still TicketFlow's own. If the key is missing, wrong, or TMDB is unreachable, seeding falls back to the demo movies and says so.
+Movies come from TMDB's *now playing* (for your region) and *upcoming* lists. Films shorter than 60 min or longer than 160 min are skipped because shows are scheduled in 3.5 hour slots. Showtimes, prices and reviews are still MovieDay's own. If the key is missing, wrong, or TMDB is unreachable, seeding falls back to the demo movies and says so.
 Movie data and posters: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
 
 ## Tests
