@@ -22,6 +22,7 @@ def _movie_dict(m: Movie, stats: dict) -> dict:
         "genre": m.genre,
         "release_date": m.release_date.isoformat(),
         "hue": m.hue,
+        "poster_url": m.poster_url,
         **stats,
     }
 

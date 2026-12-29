@@ -1,4 +1,4 @@
-"""MovieDay API. Run:  uvicorn backend.main:app --reload"""
+"""TicketFlow API. Run:  uvicorn backend.main:app --reload"""
 import logging
 from contextlib import asynccontextmanager
 
@@ -17,7 +17,7 @@ from .services.errors import AppError
 from .workers import workers
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
-log = logging.getLogger("MovieDay")
+log = logging.getLogger("ticketflow")
 
 FRONTEND = ROOT / "frontend"
 
@@ -44,14 +44,14 @@ async def lifespan(app: FastAPI):
         await hub.stop()
 
 
-app = FastAPI(title="MovieDay", version="1.0.0", lifespan=lifespan)
+app = FastAPI(title="TicketFlow", version="1.0.0", lifespan=lifespan)
 
 SECURITY_HEADERS = {
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
     "Referrer-Policy": "no-referrer",
     "Content-Security-Policy": (
-        "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
+        "default-src 'self'; img-src 'self' data: blob: https://image.tmdb.org; style-src 'self' 'unsafe-inline'; "
         "script-src 'self'; connect-src 'self' ws: wss:; frame-ancestors 'none'"
     ),
 }

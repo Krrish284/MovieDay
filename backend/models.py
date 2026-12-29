@@ -129,7 +129,9 @@ class Movie(Base):
     language: Mapped[str] = mapped_column(String(40), nullable=False, default="English")
     genre: Mapped[str] = mapped_column(String(80), nullable=False, default="")
     release_date: Mapped[datetime] = mapped_column(TZ, nullable=False)
-    hue: Mapped[int] = mapped_column(Integer, nullable=False, default=0)  # poster colour (generated art)
+    hue: Mapped[int] = mapped_column(Integer, nullable=False, default=0)  # accent colour (fallback poster, 3D screen glow)
+    poster_url: Mapped[str | None] = mapped_column(String(300))
+    tmdb_id: Mapped[int | None] = mapped_column(Integer, unique=True)
     __table_args__ = (CheckConstraint("duration_min > 0", name="ck_movie_duration"),)
 
 

@@ -1,6 +1,6 @@
 """Test fixtures. Tests run against REAL PostgreSQL and (when available) REAL Redis.
 
-    set TEST_DATABASE_URL=postgresql+psycopg://postgres:yourpassword@localhost:5432/MovieDay_test
+    set TEST_DATABASE_URL=postgresql+psycopg://postgres:yourpassword@localhost:5432/ticketflow_test
 """
 import os
 import tempfile
@@ -8,7 +8,7 @@ from datetime import timedelta
 from types import SimpleNamespace
 
 os.environ["DATABASE_URL"] = os.environ.get(
-    "TEST_DATABASE_URL", "postgresql+psycopg://postgres@localhost:5432/MovieDay_test"
+    "TEST_DATABASE_URL", "postgresql+psycopg://postgres@localhost:5432/ticketflow_test"
 )
 os.environ["REDIS_URL"] = os.environ.get("TEST_REDIS_URL", "redis://localhost:6379/15")
 os.environ["ENABLE_WORKERS"] = "0"
@@ -64,9 +64,22 @@ def lock_backend(request):
 
 
 def _truncate():
+    """Wipe all tables. A straggling background thread from the previous test (e.g. a payment webhook)
+    can briefly hold a lock, so retry a few times instead of failing the next test's setup."""
+    import time
+
+    from sqlalchemy.exc import OperationalError
+
     names = ", ".join(f'"{t.name}"' for t in Base.metadata.sorted_tables)
-    with engine.begin() as conn:
-        conn.execute(text(f"TRUNCATE {names} RESTART IDENTITY CASCADE"))
+    for attempt in range(6):
+        try:
+            with engine.begin() as conn:
+                conn.execute(text(f"TRUNCATE {names} RESTART IDENTITY CASCADE"))
+            return
+        except OperationalError:
+            if attempt == 5:
+                raise
+            time.sleep(0.3 * (attempt + 1))
 
 
 def make_screen(session, theatre_id, name, rows=3, cols=6):

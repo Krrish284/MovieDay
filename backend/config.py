@@ -30,7 +30,7 @@ def _float(name: str, default: float) -> float:
 
 class Settings:
     DATABASE_URL = os.environ.get(
-        "DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/MovieDay"
+        "DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5432/ticketflow"
     )
     REDIS_URL = os.environ.get("REDIS_URL", "redis://localhost:6379/0")
     # auto: Redis if reachable, otherwise in-process memory (single instance only)
@@ -51,6 +51,14 @@ class Settings:
     GATEWAY_SECRET = os.environ.get("GATEWAY_SECRET", "mock-gateway-shared-secret")
     GATEWAY_WEBHOOK_DELAY = _float("GATEWAY_WEBHOOK_DELAY", 1.5)
     PENDING_PAYMENT_RECONCILE_AFTER = _int("PENDING_PAYMENT_RECONCILE_AFTER", 60)
+
+    # Real movie data from https://www.themoviedb.org (free key). Empty = use the built-in demo movies.
+    TMDB_API_KEY = os.environ.get("TMDB_API_KEY", "").strip()
+    TMDB_BASE_URL = os.environ.get("TMDB_BASE_URL", "https://api.themoviedb.org/3").rstrip("/")
+    TMDB_REGION = os.environ.get("TMDB_REGION", "IN")  # which country's "now playing" list
+    TMDB_LANGUAGE = os.environ.get("TMDB_LANGUAGE", "en-US")
+    TMDB_NOW_PLAYING = _int("TMDB_NOW_PLAYING", 12)
+    TMDB_UPCOMING = _int("TMDB_UPCOMING", 4)
 
     ENABLE_WORKERS = os.environ.get("ENABLE_WORKERS", "1") == "1"
     SEED_ON_START = os.environ.get("SEED_ON_START", "1") == "1"

@@ -6,6 +6,15 @@ let tab = 'NOW_SHOWING';
 
 const skeleton = html`<div class="movie-grid">${[1, 2, 3, 4].map(() => html`<div class="skeleton" style="aspect-ratio:2/3"></div>`)}</div>`;
 
+// Real TMDB poster when we have one, otherwise the generated gradient poster.
+const BADGE_BG = 'background:#000c;border-color:#fff3;color:#fff';
+function posterBlock(m, badge = '') {
+  if (m.poster_url) {
+    return html`<div class="poster" role="img" aria-label="Poster for ${m.title}" style="background:#111 url('${m.poster_url}') center/cover no-repeat">${badge}</div>`;
+  }
+  return html`<div class="poster" style="${posterStyle(m.hue)}">${badge}<div class="t">${m.title}</div></div>`;
+}
+
 export async function moviesView(root) {
   mount(root, skeleton);
   const [cities, movies] = await Promise.all([api('/cities'), api(`/movies${city ? `?city=${encodeURIComponent(city)}` : ''}`)]);
@@ -29,11 +38,13 @@ export async function moviesView(root) {
 }
 
 function card(m) {
-  const badge = m.state === 'NOW_SHOWING' ? html`<span class="chip ok badge">${m.upcoming_shows} shows</span>` : html`<span class="chip info badge">Releases ${fmtDay(m.release_date)}</span>`;
+  const style = m.poster_url ? BADGE_BG : '';
+  const badge = m.state === 'NOW_SHOWING' ? html`<span class="chip ok badge" style="${style}">${m.upcoming_shows} shows</span>` : html`<span class="chip info badge" style="${style}">Releases ${fmtDay(m.release_date)}</span>`;
   return html`
     <a class="movie-card" href="#/movie/${m.id}">
-      <div class="poster" style="${posterStyle(m.hue)}">${badge}<div class="t">${m.title}</div></div>
+      ${posterBlock(m, badge)}
       <div class="meta">
+        ${m.poster_url ? html`<b>${m.title}</b>` : ''}
         <span class="stars" title="${m.rating} / 5">${m.review_count ? stars(m.rating) : '☆☆☆☆☆'} <span class="muted small">${m.review_count ? `${m.rating} (${m.review_count})` : 'No reviews yet'}</span></span>
         <span class="muted small">${m.genre} · ${m.language} · ${m.duration_min} min</span>
         <span class="muted small">${m.tickets_sold.toLocaleString('en-IN')} tickets sold</span>
@@ -61,7 +72,7 @@ export async function movieView(root, [id]) {
   mount(root, html`
     <a class="muted small" href="#/">← All movies</a>
     <div class="movie-hero" style="margin-top:.8rem">
-      <div class="poster" style="${posterStyle(m.hue)}"><div class="t">${m.title}</div></div>
+      ${posterBlock(m)}
       <div class="stack">
         <h1>${m.title}</h1>
         <div class="row"><span class="chip">${m.genre}</span><span class="chip">${m.language}</span><span class="chip">${m.duration_min} min</span>
